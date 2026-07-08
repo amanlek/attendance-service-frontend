@@ -1,0 +1,39 @@
+<div class="history-page">
+    <h2>Attendance History</h2>
+    <p class="employee-tag">Employee ID: {{ employeeId }}</p>
+
+    @if (loading()) {
+    <p>Loading...</p>
+    } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+    } @else if (records().length === 0) {
+    <p>No attendance records yet.</p>
+    } @else {
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Working Hours</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (record of records(); track record.id) {
+            <tr>
+                <td>{{ record.date }}</td>
+                <td>{{ record.checkInTime || '-' }}</td>
+                <td>{{ record.checkOutTime || '-' }}</td>
+                <td>{{ record.workingHours || '-' }}</td>
+                <td>
+                    <span class="status" [class.present]="record.status === 'PRESENT'">
+                        {{ record.status }}
+                    </span>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+</div>
