@@ -1,0 +1,15 @@
+<div class="card">
+    <h2>Employee Check-Out</h2>
+    <p class="employee-tag">Employee ID: {{ employeeId }}</p>
+
+    <button (click)="onCheckOut()">Check Out</button>
+
+    @if (result()) {
+    <p class="success">
+        Checked out at {{ result()?.checkOutTime }} — Worked {{ result()?.workingHours }}
+    </p>
+    }
+    @if (error()) {
+    <p class="error">{{ error() }}</p>
+    }
+</div>

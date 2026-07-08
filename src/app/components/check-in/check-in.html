@@ -1,0 +1,12 @@
+<div class="card">
+    <h2>Employee Check-In</h2>
+    <input [(ngModel)]="employeeId" placeholder="Employee ID" />
+    <button (click)="onCheckIn()">Check In</button>
+
+    @if (result()) {
+    <p class="success">Checked in at {{ result()?.checkInTime }}</p>
+    }
+    @if (error()) {
+    <p class="error">{{ error() }}</p>
+    }
+</div>

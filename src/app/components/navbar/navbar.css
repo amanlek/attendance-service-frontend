@@ -1,0 +1,44 @@
+.navbar {
+    height: 60px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: #334155;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    transition: background 0.15s ease;
+}
+
+.profile-link:hover {
+    background: #f1f5f9;
+}
+
+.profile-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--primary);
+}
+
+.profile-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
