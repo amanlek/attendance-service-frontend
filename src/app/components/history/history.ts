@@ -1,39 +1,46 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs/operators';
+
 import { AttendanceService } from '../../services/attendance';
-import { Auth } from '../../services/auth/auth';
-import { Attendance } from '../../models/attendance.model';
 
 @Component({
   selector: 'app-history',
   standalone: true,
+  imports: [FormsModule],
   templateUrl: './history.html',
-  styleUrl: './history.css'
+  styleUrl: './history.css',
 })
-export class History implements OnInit {
-  records = signal<Attendance[]>([]);
+export class History {
+  employeeId = signal('');
+
+  records = signal<any[]>([]);
   loading = signal(false);
   error = signal<string | null>(null);
 
-  constructor(
-    private attendanceService: AttendanceService,
-    private authService: Auth
-  ) { }
+  constructor(private attendanceService: AttendanceService) {}
 
-  get employeeId(): string {
-    return this.authService.employeeId() ?? '';
-  }
+  loadHistory(): void {
+    if (!this.employeeId().trim()) {
+      this.error.set('Employee ID is required.');
+      return;
+    }
 
-  ngOnInit(): void {
     this.loading.set(true);
-    this.attendanceService.getHistory(this.employeeId).subscribe({
-      next: (res) => {
-        this.records.set(res);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Could not load attendance history');
-        this.loading.set(false);
-      }
-    });
+    this.error.set(null);
+
+    this.attendanceService
+      .getAttendanceHistory(this.employeeId())
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (history: any[]) => {
+          this.records.set(history);
+        },
+        error: (err: any) => {
+          this.error.set(
+            err.error?.message ?? 'Could not load attendance history'
+          );
+        },
+      });
   }
 }

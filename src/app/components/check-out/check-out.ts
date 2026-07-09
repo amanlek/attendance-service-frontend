@@ -1,15 +1,18 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
+import { finalize } from 'rxjs/operators';
+
 import { AttendanceService } from '../../services/attendance';
 import { Auth } from '../../services/auth/auth';
 import { Attendance } from '../../models/attendance.model';
 import { Card } from '../../components/card/card';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-check-out',
   standalone: true,
-  imports: [Card],
+  imports: [Card, FormsModule],
   templateUrl: './check-out.html',
-  styleUrl: './check-out.css'
+  styleUrl: './check-out.css',
 })
 export class CheckOut {
   submitting = signal(false);
@@ -22,30 +25,35 @@ export class CheckOut {
     return 'Check Out';
   });
 
-  isDisabled = computed(() => this.submitting() || !!this.result());
+  isDisabled = computed(() => this.submitting() || this.result() !== null);
 
-  constructor(
-    private attendanceService: AttendanceService,
-    private authService: Auth
-  ) { }
+  employeeId = signal('');
 
-  get employeeId(): string {
-    return this.authService.employeeId() ?? '';
-  }
+constructor(
+  private attendanceService: AttendanceService
+) {}
 
   onCheckOut(): void {
-    this.error.set(null);
-    this.submitting.set(true);
+  if (!this.employeeId().trim()) {
+    this.error.set('Employee ID is required.');
+    return;
+  }
 
-    this.attendanceService.checkOut({ employeeId: this.employeeId }).subscribe({
-      next: (res) => {
-        this.result.set(res);
-        this.submitting.set(false);
+  this.error.set(null);
+  this.submitting.set(true);
+
+  this.attendanceService
+    .checkOut({ employeeId: this.employeeId() })
+    .pipe(finalize(() => this.submitting.set(false)))
+    .subscribe({
+      next: (attendance: Attendance) => {
+        this.result.set(attendance);
       },
       error: (err) => {
-        this.error.set(err.error?.message || 'Check-out failed. Please try again.');
-        this.submitting.set(false);
-      }
+        this.error.set(
+          err.error?.message ?? 'Check-out failed. Please try again.'
+        );
+      },
     });
-  }
+}
 }

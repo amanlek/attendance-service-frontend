@@ -1,54 +1,86 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
-import { Attendance, CheckInRequest, CheckOutRequest, MonthlyReport } from '../models/attendance.model';
+import { Attendance } from '../models/attendance.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root',
+})
 export class AttendanceService {
-    private baseUrl = environment.apiUrl;
+  private readonly http = inject(HttpClient);
 
-    constructor(private http: HttpClient) { }
+  // Change this to your backend URL
+  private readonly apiUrl = 'http://localhost:8081/attendance';
 
-    // CRUD
-    getAll(): Observable<Attendance[]> {
-        return this.http.get<Attendance[]>(this.baseUrl);
-    }
+  /**
+   * GET /attendance
+   */
+  getAllAttendance(): Observable<any> {
+    return this.http.get(this.apiUrl);
+  }
 
-    getById(id: string): Observable<Attendance> {
-        return this.http.get<Attendance>(`${this.baseUrl}/${id}`);
-    }
+  /**
+   * POST /attendance
+   */
+  createAttendance(data: any): Observable<any> {
+    return this.http.post(this.apiUrl, data);
+  }
 
-    create(attendance: Attendance): Observable<Attendance> {
-        return this.http.post<Attendance>(this.baseUrl, attendance);
-    }
+  /**
+   * POST /attendance/checkin
+   */
+  checkIn(body: { employeeId: string }): Observable<Attendance> {
+  return this.http.post<Attendance>(
+    `${this.apiUrl}/checkin`,
+    body
+  );
+}
 
-    update(id: string, attendance: Attendance): Observable<Attendance> {
-        return this.http.put<Attendance>(`${this.baseUrl}/${id}`, attendance);
-    }
+  /**
+   * POST /attendance/checkout
+   */
+  checkOut(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/checkout`, data);
+  }
 
-    delete(id: string): Observable<void> {
-        return this.http.delete<void>(`${this.baseUrl}/${id}`);
-    }
+  /**
+   * GET /attendance/test
+   */
+  testApi(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/test`);
+  }
 
-    // Check-in / Check-out
-    checkIn(request: CheckInRequest): Observable<Attendance> {
-        return this.http.post<Attendance>(`${this.baseUrl}/checkin`, request);
-    }
+  /**
+   * GET /attendance/monthly/{employeeId}
+   */
+  getMonthlyAttendance(
+  employeeId: string,
+  month: number,
+  year: number
+): Observable<any> {
+  return this.http.get(
+    `${this.apiUrl}/monthly/${employeeId}?month=${month}&year=${year}`
+  );
+}
 
-    checkOut(request: CheckOutRequest): Observable<Attendance> {
-        return this.http.post<Attendance>(`${this.baseUrl}/checkout`, request);
-    }
+  /**
+   * GET /attendance/history/{employeeId}
+   */
+  getAttendanceHistory(employeeId: number | string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/history/${employeeId}`);
+  }
 
-    // History
-    getHistory(employeeId: string): Observable<Attendance[]> {
-        return this.http.get<Attendance[]>(`${this.baseUrl}/history/${employeeId}`);
-    }
+  /**
+   * GET /attendance/employee/{employeeId}
+   */
+  getEmployeeAttendance(employeeId: number | string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/employee/${employeeId}`);
+  }
 
-    // Monthly Report
-    getMonthlyReport(employeeId: string, month: number, year: number): Observable<MonthlyReport> {
-        return this.http.get<MonthlyReport>(
-            `${this.baseUrl}/monthly/${employeeId}?month=${month}&year=${year}`
-        );
-    }
+  /**
+   * DELETE /attendance/{id}
+   */
+  deleteAttendance(id: number | string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
 }

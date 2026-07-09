@@ -1,20 +1,44 @@
-<app-card title="Check In" icon="→]">
-    <p class="employee-tag">Employee ID: {{ employeeId }}</p>
+<app-card title="Check In" icon="🟢">
 
-    <!-- @if (result()) { -->
-    <div class="status-badge success">
-        <span class="dot"></span>
-        Checked in at {{ result()?.checkInTime }}
-    </div>
-    <!-- } -->
+  <div class="form-group">
+    <label for="employeeId">Employee ID</label>
 
-    @if (error()) {
-    <div class="status-badge danger">
-        {{ error() }}
+    <input
+      id="employeeId"
+      type="text"
+      placeholder="Enter Employee ID (e.g. EMP501)"
+      [ngModel]="employeeId()"
+      (ngModelChange)="employeeId.set($event)"
+      class="employee-input"
+    />
+  </div>
+
+  @if (result()) {
+  <div class="status-badge success">
+    <span class="dot"></span>
+    <div>
+      <strong>Success!</strong><br>
+      Checked in at <b>{{ result()?.checkInTime }}</b>
     </div>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="status-badge danger">
+    ⚠ {{ error() }}
+  </div>
+  }
+
+  <button
+    class="check-btn"
+    (click)="onCheckIn()"
+    [disabled]="isDisabled()">
+
+    @if (submitting()) {
+      <span class="spinner"></span>
     }
 
-    <button class="check-btn" (click)="onCheckIn()" [disabled]="isDisabled()">
-        {{ buttonLabel() }}
-    </button>
+    {{ buttonLabel() }}
+  </button>
+
 </app-card>

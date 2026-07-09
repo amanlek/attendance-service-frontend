@@ -1,1 +1,113 @@
-<p>monthly-report works!</p>
+<div class="monthly-report">
+
+    <div class="page-header">
+        <h2>📊 Monthly Attendance Report</h2>
+        <p>Generate your attendance report for any month and year.</p>
+    </div>
+
+    <div class="report-card">
+
+        <div class="form-group">
+            <label>Employee ID</label>
+            <input
+                type="text"
+                placeholder="Enter Employee ID (e.g. EMP501)"
+                [ngModel]="employeeId()"
+                (ngModelChange)="employeeId.set($event)">
+        </div>
+
+        <div class="row">
+
+            <div class="form-group">
+                <label>Month</label>
+                <input
+                    type="number"
+                    min="1"
+                    max="12"
+                    [ngModel]="month()"
+                    (ngModelChange)="month.set(+$event)">
+            </div>
+
+            <div class="form-group">
+                <label>Year</label>
+                <input
+                    type="number"
+                    [ngModel]="year()"
+                    (ngModelChange)="year.set(+$event)">
+            </div>
+
+        </div>
+
+        <button class="check-btn" (click)="loadMonthlyReport()">
+            📄 Generate Report
+        </button>
+
+    </div>
+
+    @if (loading()) {
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>Generating report...</p>
+    </div>
+    }
+
+    @if (error()) {
+    <div class="alert error">
+        ⚠ {{ error() }}
+    </div>
+    }
+
+    @if (report()) {
+
+    <div class="result-card">
+
+        <h3>Monthly Report</h3>
+
+<div class="report-grid">
+
+  <div class="report-item">
+    <span>Employee ID</span>
+    <strong>{{ report().employeeId }}</strong>
+  </div>
+
+  <div class="report-item">
+    <span>Month</span>
+    <strong>{{ report().month }}</strong>
+  </div>
+
+  <div class="report-item">
+    <span>Year</span>
+    <strong>{{ report().year }}</strong>
+  </div>
+
+  <div class="report-item">
+    <span>Total Working Days</span>
+    <strong>{{ report().totalWorkingDays }}</strong>
+  </div>
+
+  <div class="report-item success">
+    <span>Present Days</span>
+    <strong>{{ report().presentDays }}</strong>
+  </div>
+
+  <div class="report-item danger">
+    <span>Absent Days</span>
+    <strong>{{ report().absentDays }}</strong>
+  </div>
+
+  <div class="report-item">
+    <span>Total Working Hours</span>
+    <strong>{{ report().totalWorkingHours }}</strong>
+  </div>
+
+  <div class="report-item">
+    <span>Overtime Hours</span>
+    <strong>{{ report().overtimeHours }}</strong>
+  </div>
+
+</div>
+    </div>
+
+    }
+
+</div>
