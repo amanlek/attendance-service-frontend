@@ -1,0 +1,31 @@
+.app-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    max-width: 420px;
+    padding: 1.5rem;
+}
+
+.app-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.app-card-icon {
+    font-size: 1.4rem;
+}
+
+.app-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.app-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}

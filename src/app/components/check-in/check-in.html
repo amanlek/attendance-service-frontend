@@ -1,12 +1,20 @@
-<div class="card">
-    <h2>Employee Check-In</h2>
-    <input [(ngModel)]="employeeId" placeholder="Employee ID" />
-    <button (click)="onCheckIn()">Check In</button>
+<app-card title="Check In" icon="→]">
+    <p class="employee-tag">Employee ID: {{ employeeId }}</p>
 
-    @if (result()) {
-    <p class="success">Checked in at {{ result()?.checkInTime }}</p>
-    }
+    <!-- @if (result()) { -->
+    <div class="status-badge success">
+        <span class="dot"></span>
+        Checked in at {{ result()?.checkInTime }}
+    </div>
+    <!-- } -->
+
     @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <div class="status-badge danger">
+        {{ error() }}
+    </div>
     }
-</div>
+
+    <button class="check-btn" (click)="onCheckIn()" [disabled]="isDisabled()">
+        {{ buttonLabel() }}
+    </button>
+</app-card>

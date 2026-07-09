@@ -1,0 +1,81 @@
+.history-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.history-page h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+    color: #1e293b;
+}
+
+.employee-tag {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0 0 1.5rem;
+}
+
+.history-page>p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.error {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.history-table thead {
+    background: #f8fafc;
+}
+
+.history-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.history-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.status.present {
+    background: #f0fdf4;
+    color: #16a34a;
+}
