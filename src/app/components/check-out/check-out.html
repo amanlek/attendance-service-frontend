@@ -1,20 +1,45 @@
-<app-card title="Check Out" icon="[←">
-    <p class="employee-tag">Employee ID: {{ employeeId }}</p>
+<app-card title="Check Out" icon="🔴">
 
-    @if (result()) {
-    <div class="status-badge success">
-        <span class="dot"></span>
-        Checked out at {{ result()?.checkOutTime }} · Worked {{ result()?.workingHours }}
+  <div class="form-group">
+    <label for="employeeId">Employee ID</label>
+
+    <input
+      id="employeeId"
+      type="text"
+      placeholder="Enter Employee ID (e.g. EMP501)"
+      [ngModel]="employeeId()"
+      (ngModelChange)="employeeId.set($event)"
+      class="employee-input"
+    />
+  </div>
+
+  @if (result()) {
+  <div class="status-badge success">
+    <span class="dot"></span>
+    <div>
+      <strong>Success!</strong><br>
+      Checked out at <b>{{ result()?.checkOutTime }}</b><br>
+      Worked <b>{{ result()?.workingHours }}</b> hours
     </div>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="status-badge danger">
+    ⚠ {{ error() }}
+  </div>
+  }
+
+  <button
+    class="check-btn"
+    (click)="onCheckOut()"
+    [disabled]="isDisabled()">
+
+    @if (submitting()) {
+      <span class="spinner"></span>
     }
 
-    @if (error()) {
-    <div class="status-badge danger">
-        {{ error() }}
-    </div>
-    }
+    {{ buttonLabel() }}
+  </button>
 
-    <button class="check-btn" (click)="onCheckOut()" [disabled]="isDisabled()">
-        {{ buttonLabel() }}
-    </button>
 </app-card>

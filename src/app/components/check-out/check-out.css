@@ -1,53 +1,116 @@
-.employee-tag {
-    color: #64748b;
-    font-size: 0.85rem;
-    margin: 0;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.employee-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all .25s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.employee-input:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, .15);
 }
 
 .check-btn {
-    background: #1d4ed8;
-    color: white;
+    width: 100%;
+    padding: 14px;
     border: none;
-    padding: 0.65rem 1rem;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: .25s ease;
 }
 
 .check-btn:hover:not(:disabled) {
-    background: #455581;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(239, 68, 68, .25);
 }
 
 .check-btn:disabled {
-    background: #cbd5e1;
+    background: #9ca3af;
     cursor: not-allowed;
 }
 
 .status-badge {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 15px;
 }
 
-.status-badge.success {
-    background: #f0fdf4;
-    color: #16a34a;
+.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
 }
 
-.status-badge.danger {
+.danger {
     background: #fef2f2;
-    color: #dc2626;
+    border: 1px solid #fecaca;
+    color: #991b1b;
 }
 
 .dot {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #16a34a;
+    background: #10b981;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255,255,255,.4);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .employee-input {
+        font-size: 14px;
+    }
+
+    .check-btn {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    .status-badge {
+        font-size: 14px;
+    }
 }
