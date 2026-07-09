@@ -1,15 +1,20 @@
-<div class="card">
-    <h2>Employee Check-Out</h2>
+<app-card title="Check Out" icon="[←">
     <p class="employee-tag">Employee ID: {{ employeeId }}</p>
 
-    <button (click)="onCheckOut()">Check Out</button>
-
     @if (result()) {
-    <p class="success">
-        Checked out at {{ result()?.checkOutTime }} — Worked {{ result()?.workingHours }}
-    </p>
+    <div class="status-badge success">
+        <span class="dot"></span>
+        Checked out at {{ result()?.checkOutTime }} · Worked {{ result()?.workingHours }}
+    </div>
     }
+
     @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <div class="status-badge danger">
+        {{ error() }}
+    </div>
     }
-</div>
+
+    <button class="check-btn" (click)="onCheckOut()" [disabled]="isDisabled()">
+        {{ buttonLabel() }}
+    </button>
+</app-card>

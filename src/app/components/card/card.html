@@ -1,0 +1,11 @@
+<div class="app-card">
+    <div class="app-card-header">
+        @if (icon) {
+        <span class="app-card-icon">{{ icon }}</span>
+        }
+        <h2 class="app-card-title">{{ title }}</h2>
+    </div>
+    <div class="app-card-body">
+        <ng-content></ng-content>
+    </div>
+</div>
